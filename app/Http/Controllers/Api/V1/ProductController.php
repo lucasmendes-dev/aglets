@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Filters\V1\ProductFilter;
 use App\Http\Requests\Api\V1\StoreProductRequest;
 use App\Http\Requests\Api\V1\UpdateProductRequest;
 use App\Http\Resources\Api\V1\ProductResource;
@@ -12,9 +13,9 @@ use Illuminate\Http\Response;
 
 class ProductController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(ProductFilter $filter): JsonResponse
     {
-        $products = Product::query()->paginate(20);
+        $products = $filter->apply(Product::query())->paginate(20);
 
         return response()->json([
             "message" => "Produtos buscados com sucesso.",
