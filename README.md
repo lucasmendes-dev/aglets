@@ -88,6 +88,8 @@ Para rodar a suite de testes automatizados dentro do container da aplicação, u
 docker compose exec app php artisan test
 ```
 
+Também foi criada uma pipeline de CI/CD para rodar os testes automaticamente quando o código for enviado para o repositório. O arquivo esta no diretorio .github/workflows/ci.yml
+
 ---
 
 ## 📡 Endpoints da API & Coleção do Insomnia
