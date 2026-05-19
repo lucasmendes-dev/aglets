@@ -10,23 +10,32 @@ use App\Http\Resources\Api\V1\ProductResource;
 use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Cache;
 
 class ProductController extends Controller
 {
     public function index(ProductFilter $filter): JsonResponse
     {
-        $products = $filter->apply(Product::query())->paginate(20);
+        // criando uma chave (nomenclatura) e encriptando os dados par uma melhor serialização do cache
+        $cacheKey = 'products:list:' . md5(json_encode(request()->all()));
 
-        return response()->json([
-            "message" => "Produtos buscados com sucesso.",
-            "data" => ProductResource::collection($products),
-            "meta" => [
-                "current_page" => $products->currentPage(),
-                "last_page" => $products->lastPage(),
-                "per_page" => $products->perPage(),
-                "total" => $products->total(),
-            ],
-        ], Response::HTTP_OK);
+        // armazenando os dados dentro da tag 'products' para futura limpeza das tags (invalidação) realizada na model app/Models/Product.php
+        $responseData = Cache::tags(['products'])->remember($cacheKey, now()->addMinutes(60), function () use ($filter) {
+            $products = $filter->apply(Product::query())->paginate(20);
+
+            return [
+                "message" => "Produtos buscados com sucesso.",
+                "data" => ProductResource::collection($products)->resolve(),
+                "meta" => [
+                    "current_page" => $products->currentPage(),
+                    "last_page" => $products->lastPage(),
+                    "per_page" => $products->perPage(),
+                    "total" => $products->total(),
+                ],
+            ];
+        });
+
+        return response()->json($responseData, Response::HTTP_OK);
     }
 
     public function store(StoreProductRequest $request)
