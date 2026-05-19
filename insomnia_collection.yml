@@ -1,0 +1,167 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Aglets API
+meta:
+  id: wrk_04e5759ca25641ac9d370e59c3c73b1f
+  created: 1779138788457
+  modified: 1779138788457
+  description: ""
+collection:
+  - url: http://localhost:8989/api/v1/products
+    name: Get All Products
+    meta:
+      id: req_84e8be9f65d3449598eb53829ac45c2f
+      created: 1779138788521
+      modified: 1779149824881
+      isPrivate: false
+      description: ""
+      sortKey: -1779138788521
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8989/api/v1/products
+    name: Create Product
+    meta:
+      id: req_fe1cee639dfe42a2a4c0221d9f717e5b
+      created: 1779140611064
+      modified: 1779143198534
+      isPrivate: false
+      description: ""
+      sortKey: -1779140611064
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"name": "Corretivo",
+        	"description": "Liquido",
+        	"price": 2.50,
+        	"quantity": 25
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+      - name: Accept
+        value: application/json
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8989/api/v1/products/2
+    name: Get 1 product
+    meta:
+      id: req_6396f70ef825483a9b3b6d051417b583
+      created: 1779141699688
+      modified: 1779141856965
+      isPrivate: false
+      description: ""
+      sortKey: -1779138787757.5
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8989/api/v1/products/2
+    name: Update Product
+    meta:
+      id: req_6e8da71a86824bffb35d56192f1b2fff
+      created: 1779141926390
+      modified: 1779142402620
+      isPrivate: false
+      description: ""
+      sortKey: -1779141926390
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"name": "Lápis",
+        	"description": "Alterando conteúdo",
+        	"price": 5.99,
+        	"quantity": 19
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+      - name: Accept
+        value: application/json
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8989/api/v1/products/6
+    name: Delete a Product
+    meta:
+      id: req_4eb012bedf2b4b2e97551c433c82d3e8
+      created: 1779142373577
+      modified: 1779142887587
+      isPrivate: false
+      description: ""
+      sortKey: -1779142373577
+    method: DELETE
+    headers:
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_5c210f7a29e5b2160bbea542bf9bf363677fe765
+    created: 1779138788465
+    modified: 1779138788465
+environments:
+  name: Base Environment
+  meta:
+    id: env_5c210f7a29e5b2160bbea542bf9bf363677fe765
+    created: 1779138788464
+    modified: 1779138788464
+    isPrivate: false
